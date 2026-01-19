@@ -1,0 +1,190 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  GITHUTEST2026 API - REFERENCIA RÁPIDA                     ║
+║                        JWT EN SWAGGER - LISTO                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📍 DIRECCIONES IMPORTANTES
+─────────────────────────────────────────────────────────────────────────────
+API Base:              http://localhost:5000
+Swagger UI:            http://localhost:5000/swagger
+Swagger JSON:          http://localhost:5000/swagger/v1/swagger.json
+Status Endpoint:       http://localhost:5000/
+
+🎯 FLUJO DE USO (5 PASOS)
+─────────────────────────────────────────────────────────────────────────────
+
+1️⃣  CREAR USUARIO (sin autenticación)
+    POST http://localhost:5000/api/clientes
+    Body:
+    {
+      "usuario": "tuusuario",
+      "contraseña": "Pass@1234",
+      "nombre": "Tu Nombre",
+      "email": "tu@email.com"
+    }
+    ✓ Respuesta 201 Created
+
+2️⃣  LOGIN (sin autenticación)
+    POST http://localhost:5000/api/auth/login
+    Body:
+    {
+      "usuario": "tuusuario",
+      "contraseña": "Pass@1234"
+    }
+    ✓ Respuesta: token JWT
+
+3️⃣  COPIAR TOKEN
+    Copia todo el contenido del campo "token" de la respuesta
+    (Desde eyJ... hasta ...xyz)
+
+4️⃣  AUTORIZAR EN SWAGGER
+    - Click en botón "Authorize" (esquina superior derecha)
+    - Ingresa: Bearer <tu_token>
+    - Click en "Authorize"
+    - Click en "Close"
+
+5️⃣  USAR ENDPOINTS PROTEGIDOS
+    Ahora puedes usar cualquier endpoint que requiera JWT:
+    - GET /api/clientes
+    - GET /api/clientes/{id}
+    - PUT /api/clientes/{id}
+    - DELETE /api/clientes/{id}
+    - etc.
+
+📋 ENDPOINTS
+─────────────────────────────────────────────────────────────────────────────
+
+SIN AUTENTICACIÓN:
+  POST   /api/clientes                 → Crear cliente
+  POST   /api/auth/login               → Obtener JWT
+  GET    /                             → Info de API
+
+CON AUTENTICACIÓN (Requiere JWT):
+  GET    /api/clientes                 → Listar todos
+  GET    /api/clientes/{id}            → Obtener por ID
+  PUT    /api/clientes/{id}            → Actualizar
+  POST   /api/clientes/{id}/cambiar-contraseña → Cambiar pass
+  DELETE /api/clientes/{id}            → Eliminar
+  GET    /api/status                   → Estado
+
+🔐 REQUISITOS DE CONTRASEÑA
+─────────────────────────────────────────────────────────────────────────────
+✓ Mínimo 8 caracteres
+✓ Máximo 128 caracteres
+✓ Una mayúscula (A-Z)
+✓ Una minúscula (a-z)
+✓ Un número (0-9)
+✓ Un carácter especial (!@#$%^&*)
+
+Ejemplo válido: Pass@1234
+
+🗄️  BASE DE DATOS
+─────────────────────────────────────────────────────────────────────────────
+Servidor:    DES-APLICABE01
+BD:          DB_GitHubTest26
+Usuario:     app_githubprueba
+Tabla:       Clientes
+Estado:      ✓ Operativa
+
+⏰ JWT
+─────────────────────────────────────────────────────────────────────────────
+Vigencia:    60 minutos
+Algoritmo:   HS256 (HMAC SHA256)
+Formato:     Bearer token
+Validación:  Firma, emisor, audiencia, expiración
+
+🛡️  SEGURIDAD
+─────────────────────────────────────────────────────────────────────────────
+Contraseñas: PBKDF2 SHA256, 10,000 iteraciones, salt único
+Tokens:      JWT con firma digital
+CORS:        localhost:3000, 4200, 5000
+HTTPS:       Configurado (deshabilitado en development)
+
+📞 COMANDOS ÚTILES
+─────────────────────────────────────────────────────────────────────────────
+
+Iniciar API:
+  cd C:\...\GitHubTest2026
+  dotnet run
+
+Compilar:
+  dotnet build
+
+Restaurar paquetes:
+  dotnet restore
+
+Ver logs:
+  Abrir terminal donde ejecutaste "dotnet run"
+
+Detener API:
+  Ctrl+C en la terminal de ejecución
+
+❌ ERRORES COMUNES
+─────────────────────────────────────────────────────────────────────────────
+
+"Requiere usuario autenticado"
+  ✓ No ingresaste el token en Swagger
+  ✓ Solución: Click "Authorize" + ingresa token
+
+"El token es inválido"
+  ✓ Token expirado (>60 min) o modificado
+  ✓ Solución: Haz login nuevamente
+
+"Contraseña inválida"
+  ✓ No cumple requisitos
+  ✓ Solución: Usa Pass@1234 para pruebas
+
+"Usuario no encontrado"
+  ✓ Usuario no existe
+  ✓ Solución: Crea uno primero
+
+CORS Error
+  ✓ Acceso desde puerto diferente
+  ✓ Solución: Usa http://localhost:5000
+
+📚 DOCUMENTACIÓN
+─────────────────────────────────────────────────────────────────────────────
+INICIO_RAPIDO.md               - 5 minutos para empezar
+GUIA_VISUAL_JWT.md             - Paso a paso con diagramas
+SWAGGER_JWT_GUIA.md            - Instrucciones detalladas
+JWT_SEGURIDAD_EXPLICACION.md   - Detalles técnicos
+DOCUMENTACION_COMPLETA.md      - Índice completo
+COMPLETADO.md                  - Resumen de lo logrado
+
+🎯 PRÓXIMOS PASOS
+─────────────────────────────────────────────────────────────────────────────
+1. Abre http://localhost:5000/swagger
+2. Crea un usuario
+3. Haz login
+4. Copia el token
+5. Autoriza en Swagger
+6. ¡Prueba todos los endpoints!
+
+✨ CARACTERÍSTICAS IMPLEMENTADAS
+─────────────────────────────────────────────────────────────────────────────
+✓ API .NET 10 Minimal
+✓ Autenticación JWT
+✓ PBKDF2 Password Hashing
+✓ CRUD completo
+✓ Swagger/OpenAPI
+✓ Entity Framework Core
+✓ SQL Server Integration
+✓ Validación de datos
+✓ Manejo de errores
+✓ CORS configurado
+✓ Dependency Injection
+✓ DTOs y Services
+
+🎉 ESTADO
+─────────────────────────────────────────────────────────────────────────────
+API:              ✓ Ejecutándose
+Swagger:          ✓ Disponible
+JWT:              ✓ Configurado
+Base de Datos:    ✓ Conectada
+Endpoints:        ✓ Operativos
+
+═════════════════════════════════════════════════════════════════════════════
+
+¡Tu API está lista para usar! 🚀
+
+═════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,39 @@
+# Visual Studio
+.vs/
+.vscode/
+bin/
+obj/
+*.csproj.user
+*.rsuser
+*.suo
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# Entity Framework
+Migrations/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# User-specific
+appsettings.Local.json

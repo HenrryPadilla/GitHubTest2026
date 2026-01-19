@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHubTest2026 API - Test Page</title>
+</head>
+<body>
+    <h1>GitHubTest2026 API - Status Test</h1>
+    
+    <p>API Status: <strong id="status">Cargando...</strong></p>
+    
+    <script>
+        // Prueba simple de conexión a la API
+        fetch('http://localhost:5000/')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status').textContent = '✓ Conectado';
+                document.body.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            })
+            .catch(error => {
+                document.getElementById('status').textContent = '✗ Error: ' + error.message;
+            });
+    </script>
+    
+    <hr>
+    <h2>Enlaces útiles:</h2>
+    <ul>
+        <li><a href="/swagger">Swagger UI</a></li>
+        <li><a href="/swagger/v1/swagger.json">Swagger JSON</a></li>
+    </ul>
+</body>
+</html>
